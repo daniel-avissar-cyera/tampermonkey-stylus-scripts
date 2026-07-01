@@ -1,0 +1,53 @@
+/* ==UserStyle==
+@name        support.cyera.io/hc - Sidebar & Article Layout
+@namespace   github.com/openstyles/stylus
+@version     1.0.0
+@description Fixes sidebar gap, constrains sticky container, and cleans up article spacing
+@author      Me
+==/UserStyle== */
+
+@-moz-document url-prefix("https://support.cyera.io/hc/") {
+
+    /* ─── Sidebar gap fix ─────────────────────────────────────── */
+
+    aside.knowledge-tree {
+        padding-top: 0 !important;
+    }
+
+    .kt-container, .ct-container {
+        position: static;
+        top: var(--headerheight) !important;
+        max-height: calc(100vh - var(--headerheight)) !important;
+        overflow-y: auto !important;
+    }
+
+    .kt-container .search-container {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: #fff;
+        padding-top: 8px;
+    }
+
+    #kt-body {
+        margin-top: 40px;
+    }
+
+    /* ─── Article page cleanup (from your existing Stylus) ───── */
+
+    .article-author {
+        margin-bottom: 0;
+    }
+
+    .article-title {
+        padding: 0 0 0 0;
+    }
+
+    .article-meta > a, .article-avatar, .article-subscribe {
+        display: none;
+    }
+
+    .article-header {
+        margin-bottom: 10px;
+    }
+}
